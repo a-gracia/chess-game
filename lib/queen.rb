@@ -3,9 +3,7 @@ require_relative 'piece'
 class Queen < Piece
   def initialize(color, file, rank)
     super(:queen, color, file, rank)
-
     calculate_deltas
-    find_neighbors
   end
 
   def calculate_deltas

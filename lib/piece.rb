@@ -43,4 +43,7 @@ class Piece
 
     @neighbors = @neighbors.sort_by(&:last).sort_by(&:first)
   end
+
+  def find_valid_deltas
+  end
 end

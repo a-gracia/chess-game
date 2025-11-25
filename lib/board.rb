@@ -99,7 +99,7 @@ class Board
     loop do
       puts "Current player: #{@current_player.capitalize}s"
       puts 'Enter S to save the game'
-      puts 'Choose the piece you want to move. i.e. F2'
+      puts 'Choose the piece you want to move. i.e. f2'
       origin = gets.chomp.downcase
       selected_piece = @board.dig(origin[0], origin[1].to_i)
 
@@ -107,12 +107,13 @@ class Board
       return 'save' if origin.downcase == 's'
     end
 
+    selected_piece.find_neighbors
     destiny = nil
     loop do
       puts "You chose #{selected_piece.icon}"
       puts 'Where do you want to move this piece?'
-      puts 'Available options'
-      p selected_piece.neighbors
+      options = selected_piece.neighbors.reduce('') { |result, item| result + item.join + ', ' }
+      puts "Available options: #{options}"
 
       destiny = gets.chomp.downcase
       break if selected_piece.neighbors.include?([destiny[0], destiny[1].to_i])
@@ -127,7 +128,6 @@ class Board
     selected_piece = @board.dig(origin[0], origin[1].to_i)
     selected_piece.file = destiny[0]
     selected_piece.rank = destiny[1].to_i
-    selected_piece.find_neighbors
 
     @board[origin[0]][origin[1].to_i] = nil
     @board[destiny[0]][destiny[1].to_i] = selected_piece
