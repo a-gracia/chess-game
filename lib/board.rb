@@ -86,6 +86,7 @@ class Board
   end
 
   def ask_user_input
+    origin = nil
     selected_piece = nil
     loop do
       puts 'Enter S to save the game'
@@ -106,5 +107,18 @@ class Board
       destiny = gets.chomp.downcase
       break if selected_piece.neighbors.include?([destiny[0], destiny[1].to_i])
     end
+
+    update_position([origin[0], origin[1].to_i], [destiny[0], destiny[1].to_i])
+    # switch_player que utilice white y black, no 1 y 2
+  end
+
+  def update_position(origin, destiny)
+    selected_piece = @board.dig(origin[0], origin[1].to_i)
+    selected_piece.file = destiny[0]
+    selected_piece.rank = destiny[1].to_i
+    selected_piece.find_neighbors
+
+    @board[origin[0]][origin[1].to_i] = nil
+    @board[destiny[0]][destiny[1].to_i] = selected_piece
   end
 end

@@ -3,7 +3,7 @@ require_relative 'piece'
 class Rook < Piece
   def initialize(color, file, rank)
     super(:rook, color, file, rank)
-    @neighbors = find_neighbors
+    find_neighbors
   end
 
   def find_neighbors
@@ -18,6 +18,6 @@ class Rook < Piece
     end
 
     neighbors.delete([@file, @rank])
-    neighbors
+    @neighbors = neighbors
   end
 end

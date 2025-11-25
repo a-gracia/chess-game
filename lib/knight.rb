@@ -3,7 +3,7 @@ require_relative 'piece'
 class Knight < Piece
   def initialize(color, file, rank)
     super(:knight, color, file, rank)
-    @neighbors = find_neighbors
+    find_neighbors
   end
 
   def find_neighbors
@@ -33,6 +33,6 @@ class Knight < Piece
                                                                                   'h') && (@rank + 2).between?(1,
                                                                                                                8)
 
-    neighbors
+    @neighbors = neighbors
   end
 end
