@@ -1,3 +1,10 @@
+require_relative 'pawn'
+require_relative 'rook'
+require_relative 'bishop'
+require_relative 'knight'
+require_relative 'queen'
+require_relative 'king'
+
 class Board
   def initialize
     @board = create_board
@@ -18,30 +25,27 @@ class Board
 
   def initialize_pieces
     # White pieces
-    'a'.upto('h') do |file|
-      @board[file][2] = 'white pawn'
-    end
+    'a'.upto('h') { |file| @board[file][2] = Pawn.new(:white, file, 2) }
 
-    @board['a'][1] = 'white rook'
-    @board['b'][1] = 'white knight'
-    @board['c'][1] = 'white bishop'
-    @board['d'][1] = 'white queen'
-    @board['e'][1] = 'white king'
-    @board['f'][1] = 'white bishop'
-    @board['g'][1] = 'white knight'
-    @board['h'][1] = 'white rook'
+    @board['a'][1] = Rook.new(:white, 'a', 1)
+    @board['b'][1] = Knight.new(:white, 'b', 1)
+    @board['c'][1] = Bishop.new(:white, 'c', 1)
+    @board['d'][1] = Queen.new(:white, 'd', 1)
+    @board['e'][1] = King.new(:white, 'e', 1)
+    @board['f'][1] = Bishop.new(:white, 'f', 1)
+    @board['g'][1] = Knight.new(:white, 'g', 1)
+    @board['h'][1] = Rook.new(:white, 'h', 1)
 
     # Black pieces
-    'a'.upto('h') do |file|
-      @board[file][7] = 'black pawn'
-    end
-    @board['a'][8] = 'black rook'
-    @board['b'][8] = 'black knight'
-    @board['c'][8] = 'black bishop'
-    @board['d'][8] = 'black queen'
-    @board['e'][8] = 'black king'
-    @board['f'][8] = 'black bishop'
-    @board['g'][8] = 'black knight'
-    @board['h'][1] = 'black rook'
+    'a'.upto('h') { |file| @board[file][7] = Pawn.new(:black, file, 7) }
+
+    @board['a'][8] = Rook.new(:black, 'a', 8)
+    @board['b'][8] = Knight.new(:black, 'b', 8)
+    @board['c'][8] = Bishop.new(:black, 'c', 8)
+    @board['d'][8] = Queen.new(:black, 'd', 8)
+    @board['e'][8] = King.new(:black, 'e', 8)
+    @board['f'][8] = Bishop.new(:black, 'f', 8)
+    @board['g'][8] = Knight.new(:black, 'g', 8)
+    @board['h'][8] = Rook.new(:black, 'h', 8)
   end
 end
