@@ -48,4 +48,26 @@ class Board
     @board['g'][8] = Knight.new(:black, 'g', 8)
     @board['h'][8] = Rook.new(:black, 'h', 8)
   end
+
+  def start_game
+    display_board
+  end
+
+  def display_board
+    puts '  +---+---+---+---+---+---+---+---+'
+    8.downto(1) do |rank|
+      a = @board.dig('a', rank).nil? ? ' ' : @board.dig('a', rank).icon
+      b = @board.dig('b', rank).nil? ? ' ' : @board.dig('b', rank).icon
+      c = @board.dig('c', rank).nil? ? ' ' : @board.dig('c', rank).icon
+      d = @board.dig('d', rank).nil? ? ' ' : @board.dig('d', rank).icon
+      e = @board.dig('e', rank).nil? ? ' ' : @board.dig('e', rank).icon
+      f = @board.dig('f', rank).nil? ? ' ' : @board.dig('f', rank).icon
+      g = @board.dig('g', rank).nil? ? ' ' : @board.dig('g', rank).icon
+      h = @board.dig('h', rank).nil? ? ' ' : @board.dig('h', rank).icon
+
+      puts "#{rank} | #{a} | #{b} | #{c} | #{d} | #{e} | #{f} | #{g} | #{h} |"
+      puts '  +---+---+---+---+---+---+---+---+'
+    end
+    puts '    a   b   c   d   e   f   g   h  '
+  end
 end

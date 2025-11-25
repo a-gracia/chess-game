@@ -1,4 +1,6 @@
 class Piece
+  attr_reader :icon
+
   def initialize(type, color, file, rank)
     @type = type
     @color = color
@@ -11,17 +13,17 @@ class Piece
   def set_icon
     case @type
     when :pawn
-      @color == :white ? '♙' : '♟'
+      @color == :black ? '♙' : '♟'
     when :rook
-      @color == :white ? '♖' : '♜'
+      @color == :black ? '♖' : '♜'
     when :knight
-      @color == :white ? '♘' : '♞'
+      @color == :black ? '♘' : '♞'
     when :bishop
-      @color == :white ? '♗' : '♝'
+      @color == :black ? '♗' : '♝'
     when :king
-      @color == :white ? '♔' : '♚'
+      @color == :black ? '♔' : '♚'
     when :queen
-      @color == :white ? '♕' : '♛'
+      @color == :black ? '♕' : '♛'
     end
   end
 end
