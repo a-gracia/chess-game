@@ -107,8 +107,10 @@ class Board
       return 'save' if origin.downcase == 's'
     end
 
-    selected_piece.find_neighbors
+    selected_piece.find_neighbors(@board)
+
     destiny = nil
+
     loop do
       puts "You chose #{selected_piece.icon}"
       puts 'Where do you want to move this piece?'
