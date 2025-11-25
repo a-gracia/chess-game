@@ -9,6 +9,7 @@ class Piece
     @file = file
     @rank = rank
     @neighbors = []
+    @deltas = []
   end
 
   def set_icon
@@ -25,6 +26,19 @@ class Piece
       @color == :black ? '♔' : '♚'
     when :queen
       @color == :black ? '♕' : '♛'
+    end
+  end
+
+  def find_neighbors
+    @neighbors = []
+
+    @deltas.each do |df, dr|
+      file = (@file.ord + df).chr
+      rank = @rank + dr
+
+      next unless file.between?('a', 'h') && rank.between?(1, 8)
+
+      @neighbors << [file, rank]
     end
   end
 end
