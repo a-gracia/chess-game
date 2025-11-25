@@ -1,5 +1,5 @@
 class Piece
-  attr_reader :icon
+  attr_reader :icon, :neighbors
 
   def initialize(type, color, file, rank)
     @type = type

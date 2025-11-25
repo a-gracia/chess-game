@@ -50,7 +50,21 @@ class Board
   end
 
   def start_game
-    display_board
+    puts 'Welcome to chess!'
+    loop do
+      puts 'Choose an option:'
+      puts '1. New game'
+      puts '2. Load game'
+      choice = gets.chomp.to_i
+
+      break if choice.between?(1, 2)
+    end
+
+    loop do
+      display_board
+
+      ask_user_input
+    end
   end
 
   def display_board
@@ -69,5 +83,28 @@ class Board
       puts '  +---+---+---+---+---+---+---+---+'
     end
     puts '    a   b   c   d   e   f   g   h  '
+  end
+
+  def ask_user_input
+    selected_piece = nil
+    loop do
+      puts 'Enter S to save the game'
+      puts 'Choose the piece you want to move. i.e. F2'
+      origin = gets.chomp.downcase
+      selected_piece = @board.dig(origin[0], origin[1].to_i)
+
+      break unless selected_piece.nil?
+    end
+
+    destiny = nil
+    loop do
+      puts "You chose #{selected_piece.icon}"
+      puts 'Where do you want to move this piece?'
+      puts 'Available options'
+      p selected_piece.neighbors
+
+      destiny = gets.chomp.downcase
+      break if selected_piece.neighbors.include?([destiny[0], destiny[1].to_i])
+    end
   end
 end
