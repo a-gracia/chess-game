@@ -1,6 +1,6 @@
 class Piece
   attr_accessor :file, :rank
-  attr_reader :icon, :neighbors
+  attr_reader :icon, :neighbors, :color, :type
 
   def initialize(type, color, file, rank)
     @type = type
@@ -40,5 +40,7 @@ class Piece
 
       @neighbors << [file, rank]
     end
+
+    @neighbors = @neighbors.sort_by(&:last).sort_by(&:first)
   end
 end

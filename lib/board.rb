@@ -1,3 +1,4 @@
+require 'json'
 require_relative 'pawn'
 require_relative 'rook'
 require_relative 'bishop'
@@ -8,6 +9,7 @@ require_relative 'king'
 class Board
   def initialize
     @board = create_board
+    @current_player = :white
     initialize_pieces
   end
 
@@ -57,13 +59,19 @@ class Board
       puts '2. Load game'
       choice = gets.chomp.to_i
 
+      load_game if choice == 2
       break if choice.between?(1, 2)
     end
 
     loop do
       display_board
 
-      ask_user_input
+      next unless ask_user_input == 'save'
+
+      puts 'Saving game...'
+      save_game
+      puts 'Game saved'
+      break
     end
   end
 
@@ -89,12 +97,14 @@ class Board
     origin = nil
     selected_piece = nil
     loop do
+      puts "Current player: #{@current_player.capitalize}s"
       puts 'Enter S to save the game'
       puts 'Choose the piece you want to move. i.e. F2'
       origin = gets.chomp.downcase
       selected_piece = @board.dig(origin[0], origin[1].to_i)
 
-      break unless selected_piece.nil?
+      break if !selected_piece.nil? && selected_piece.color == @current_player
+      return 'save' if origin.downcase == 's'
     end
 
     destiny = nil
@@ -109,7 +119,8 @@ class Board
     end
 
     update_position([origin[0], origin[1].to_i], [destiny[0], destiny[1].to_i])
-    # switch_player que utilice white y black, no 1 y 2
+
+    switch_player
   end
 
   def update_position(origin, destiny)
@@ -120,5 +131,74 @@ class Board
 
     @board[origin[0]][origin[1].to_i] = nil
     @board[destiny[0]][destiny[1].to_i] = selected_piece
+  end
+
+  def switch_player
+    @current_player = @current_player == :white ? :black : :white
+  end
+
+  def save_game
+    f = File.new 'saved_game', 'w'
+    board_data = []
+
+    @board.each_value do |file|
+      file.each_value do |piece|
+        next if piece.nil?
+
+        piece_data = {
+          file: piece.file,
+          rank: piece.rank,
+          type: piece.type,
+          color: piece.color
+        }
+        board_data << piece_data
+      end
+    end
+    data_hash = {
+      board: board_data,
+      current_player: @current_player
+    }
+
+    json_data = JSON.dump(data_hash)
+
+    f.write(json_data)
+    f.close
+  end
+
+  def load_game
+    f = File.read 'saved_game'
+    json_data = JSON.parse f
+
+    @current_player = json_data['current_player']
+
+    @board = create_board
+    board_data = json_data['board']
+    require 'pry-byebug'
+    board_data.each do |piece|
+      next if piece.nil?
+
+      piece_object = nil
+
+      # binding.pry
+      file = piece['file']
+      rank = piece['rank']
+      color = piece['color'].to_sym
+
+      case piece['type'].to_sym
+      when :pawn
+        piece_object = Pawn.new(color, file, rank)
+      when :rook
+        piece_object = Rook.new(color, file, rank)
+      when :bishop
+        piece_object = Bishop.new(color, file, rank)
+      when :knight
+        piece_object = Knight.new(color, file, rank)
+      when :queen
+        piece_object = Queen.new(color, file, rank)
+      when :king
+        piece_object = King.new(color, file, rank)
+      end
+      @board[file][rank] = piece_object
+    end
   end
 end
